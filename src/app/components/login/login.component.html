@@ -1,0 +1,26 @@
+<div id="login">
+    <div class="login-header">
+        <h1>Login</h1>
+        <span class="reg">or register</span>
+    </div>
+    <!-- <a routerlink="/logout"></a> -->
+    <form *ngIf="!this.appHelpers.isAuthenticated()" [formGroup]="loginForm" (ngSubmit)="submitForm()">
+        <!-- <div *ngIf="this.invalid" class="alert">{{loginForm.errors}}</div> -->
+        <label>Username&nbsp;</label>
+        <input type="text" name="Username" formControlName="'Username'" autocomplete="username" maxlength="20" />
+        <div *ngIf="this.loginForm.Username.invalid && (name.dirty || Username.touched)" class="alert alert-danger">
+            <div *ngIf="Username.errors.required">
+                Username is required.
+            </div>
+            <div *ngIf="Username.errors.minlength">
+                Name must be at least 8 characters long.
+            </div>
+        </div>
+        <br />
+        <label>Password&nbsp;</label>
+        <input type="password" name="Password" formControlName="Password" class="form-control" [formControlName]="'Password'" autocomplete="current-password" maxlength="20" />
+        <br />
+        <!-- <button *ngIf="!this.appHelpers.isAuthenticated()" [routerLink]=" ['./login'] " onsubmit="login()">Login</button> -->
+        <button type="submit" [disabled]="!loginForm.valid">Login</button> <!--[disabled]="!loginForm.valid"-->
+    </form>
+</div>

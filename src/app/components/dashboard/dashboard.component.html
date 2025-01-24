@@ -1,0 +1,34 @@
+<div id="dashboard">
+    <div class="update-screen">
+        <h1>Daily Progress Home</h1>
+        <div id="dashboard-component" *ngIf="showData">
+            <div>
+                <p>Weather Result</p>
+                <div *ngFor="let item of weatherResult">
+                        <span>Date: {{item.date}}</span><br />
+                        <!-- <span>StatusCode: {{item.statusCode}}</span><br /> -->
+                        <!-- <span>StatusMessage: {{item.statusMessage}}</span><br /> -->
+                        <span>Temperature(C): {{item.celsiusTemperature}}</span><br />
+                        <span>Temperature(F): {{item.fahrenheitTemperature}}</span><br />
+                </div>
+                <!-- <p>Weather Result Map</p>
+                <span *ngFor="let item of map">
+                {{item.key}}:{{item.value}}
+                </span> -->
+            </div>
+        
+            <table class='table' *ngIf="showData">
+                <thead>
+                    <tr *ngFor="let item of weatherResult"> <!--Add "let i = index" or include maps index to perserve mapped object order -->
+                        <th>{{item.key}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of weatherResult"> <!--Add "let i = index" or include maps index to perserve mapped object order -->
+                        <td>{{ item.value }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

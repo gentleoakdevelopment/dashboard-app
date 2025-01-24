@@ -1,0 +1,26 @@
+body-content-border = //other color possibility #d6d6d6
+
+menu-color = //could also be "black", "teal", or "#333333"
+
+present-flow-link = //could also be "gold", "green", "lightgreen"
+
+-------------------------------------------------------
+
+//Universal Styles 
+// To use, add "@extend .selector-name" to css selector that needs these css properites and values
+
+//Highlight the current active route link
+  
+ngAfterViewInit(): void {
+    let aElements = document.getElementsByTagName('a');
+
+    let links = [].slice.call(aElements);
+
+    for(let alink of links){
+        alink.href().split("/");
+        alink.removeAttribute('class');
+
+        if(alink.pop == this.urlParts.pop) {
+            alink.setAttribute('class', 'active-link');
+    }
+}

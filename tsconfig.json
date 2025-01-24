@@ -6,6 +6,12 @@
 */
 {
   "files": [],
+  "compileOnSave": true,
+  "compilerOptions": {
+    "target": "es2015", //es2015
+    "declaration": true,
+    "experimentalDecorators": true
+  },
   "references": [
     {
       "path": "./tsconfig.app.json"
