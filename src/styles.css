@@ -110,6 +110,7 @@ body,
   font-size: 17px;
   font-weight: 500;
   --mat-sidenav-container-background-color: transparent;
+  background-color: transparent !important;
 }
 h1 {
   font-size: 26px;
@@ -118,7 +119,7 @@ h1 {
 }
 .mat-drawer-inner-container {
   width: 280px !important;
-  height: 100%;
+  height: auto !important;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   background-color: #333;
