@@ -2,39 +2,22 @@
 
     <app-head></app-head>
   
-    <button type="button" mat-button (click)="toggle()">
-  
-      Menu
-
-    </button>
-  
     <mat-drawer-container class="example-container" autosize>
   
-      <mat-drawer id="drawer" class="example-sidenav" mode="side">
-  
-        <mat-drawer-content>
-
-          <app-left-panel></app-left-panel>
-
-        </mat-drawer-content>
-
+      <mat-drawer id="drawer" class="example-sidenav" mode="side" [(opened)]="menuOpen">
+        <app-left-panel></app-left-panel>
       </mat-drawer>
-  
+
+      <mat-drawer-content>
+        <button type="button" mat-button (click)="toggle()">Menu</button>
+        <router-outlet></router-outlet>
+      </mat-drawer-content>
+
     </mat-drawer-container>
   
   </div>
 
   <div id="primary">
-    
       <div *ngIf="!isAuthenticated()"><app-login></app-login></div>
-
-      <div>
-        
-        <router-outlet>
-
-        </router-outlet>
-
-      </div>
-
   </div>
   

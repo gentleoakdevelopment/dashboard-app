@@ -33,19 +33,7 @@ export class AppComponent implements  OnInit { //Was AfterViewInit
   }
 
   toggle() {
-    if (!this.menuOpen) {
-      document.getElementById("drawer").style.visibility = 'visible';
-      document.getElementById("drawer").style.display = 'block';
-      document.getElementById("drawer").style.position = 'relative';
-      document.getElementById("drawer").style.transform = 'none';
-      this.menuOpen = true;
-    } else {
-      document.getElementById("drawer").style.visibility = 'hidden';
-      document.getElementById("drawer").style.display = 'none';
-      document.getElementById("drawer").style.position = 'absolute';
-      document.getElementById("drawer").style.transform = 'translate3d(100%, 0, 0)';
-      this.menuOpen = false;
-    }
+    this.menuOpen = !this.menuOpen;
   }
 
   title = 'Daily Dashboard and Digital Assets';

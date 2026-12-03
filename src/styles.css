@@ -97,11 +97,6 @@
   color: inherit;
   background: transparent;
 }
-.mat-drawer-container {
-  position: absolute !important;
-  z-index: 2;
-  overflow: visible !important;
-}
 body,
 .mat-button,
 .mat-raised-button,

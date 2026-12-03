@@ -31,3 +31,19 @@ test('should log in with valid form values', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: 'Daily Progress Home' })).toBeVisible();
 });
+
+test('should expand and collapse the navigation drawer', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('token', 'test-session');
+  });
+  await page.goto('/');
+
+  const drawer = page.locator('mat-drawer');
+  await expect(drawer).not.toHaveClass(/mat-drawer-opened/);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(drawer).toHaveClass(/mat-drawer-opened/);
+  await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(drawer).not.toHaveClass(/mat-drawer-opened/);
+});
