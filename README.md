@@ -1,31 +1,57 @@
-# WeatherApp
+# Dashboard App
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.0.3.
+An Angular dashboard application.
 
-angular.json: "$schema": "./node_modules/@angular/cli/lib/config/schema.json"
+## Requirements
 
-## Development server
+- Node.js 26.14.0 (see `.nvmrc`)
+- npm (included with Node.js)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+If you use [nvm](https://github.com/nvm-sh/nvm), install and select the project’s Node version from the repository root:
 
-## Code scaffolding
+```bash
+nvm install
+nvm use
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Otherwise, install Node.js 26.14.0 directly.
+
+## Install dependencies
+
+From the project root, install the locked dependencies:
+
+```bash
+npm ci
+```
+
+## Run locally
+
+Start the Angular development server:
+
+```bash
+npm start
+```
+
+Open [http://localhost:4200](http://localhost:4200). The server reloads when source files change. Stop it with `Ctrl+C`.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Create a development build:
 
-/* To learn more about this file see: https://angular.io/config/tsconfig. */
+```bash
+npm run build
+```
 
-## Running unit tests
+The output is written to `dist/dashboard-app/`. To create a production build:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+npm run build -- --configuration production
+```
 
-## Running end-to-end tests
+## Other project commands
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+```bash
+npm test       # Run unit tests
+npm run lint   # Lint the application
+npm run e2e    # Run Playwright end-to-end tests
+```
