@@ -8,7 +8,7 @@ import { UserService } from '../../services/user.service';
 import { UserProfile } from '../../models/userProfile';
 import { TokenService } from '../../services/token.service';
 import { AuthToken } from '../../models/authToken';
-import { EmailValidator, FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
  
 @Component({
   standalone: false,
@@ -29,17 +29,36 @@ export class UserComponent implements OnInit{
 
   //Form Controls for this component
   //Use Service to get this user's username: this.tokenService.getToken(AuthToken.USERNAME)
-  private username = new FormControl("giles@gentleoak.com", [Validators.required, Validators.minLength(10)]);
-  private password = new FormControl("", [Validators.minLength(10)]);
-  private newPassword = new FormControl("", [Validators.minLength(10)]);
-  private confirmNewPassword = new FormControl("", [Validators.minLength(10)]);
-  private email = new FormControl("", {validators: [Validators.required, Validators.email], updateOn: 'submit'});
-  private address1 = new FormControl("");
-  private address2 = new FormControl("");
-  private address3 = new FormControl("");
-  private address4 = new FormControl("");
-  private address5 = new FormControl("");
-  private phoneNumber = new FormControl("", [Validators.pattern('[0-9]*')]);
+  username = new FormControl("giles@gentleoak.com", [Validators.required, Validators.minLength(10)]);
+  password = new FormControl("", [Validators.minLength(10)]);
+  newPassword = new FormControl("", [Validators.minLength(10)]);
+  confirmNewPassword = new FormControl("", [Validators.minLength(10)]);
+  email = new FormControl("", [Validators.required, Validators.email]);
+  address1 = new FormControl("");
+  address2 = new FormControl("");
+  address3 = new FormControl("");
+  address4 = new FormControl("");
+  address5 = new FormControl("");
+  phoneNumber = new FormControl("", [Validators.pattern('[0-9]*')]);
+
+  private readonly passwordChangeValidator: ValidatorFn = (form: AbstractControl): ValidationErrors | null => {
+    const currentPassword = form.get('password')?.value ?? '';
+    const newPassword = form.get('newPassword')?.value ?? '';
+    const confirmNewPassword = form.get('confirmNewPassword')?.value ?? '';
+    const errors: ValidationErrors = {};
+
+    if (currentPassword || newPassword || confirmNewPassword) {
+      if (!currentPassword || !newPassword || !confirmNewPassword) {
+        errors['passwordChangeIncomplete'] = true;
+      }
+
+      if (newPassword && confirmNewPassword && newPassword !== confirmNewPassword) {
+        errors['passwordMismatch'] = true;
+      }
+    }
+
+    return Object.keys(errors).length ? errors : null;
+  };
 
   //Should be converted into a model class and checked against a persistent USER Database or Data Source
   //to verify user validity in this program's system.
@@ -83,69 +102,32 @@ export class UserComponent implements OnInit{
       "address4": this.address4,
       "address5": this.address5,
       "phoneNumber": this.phoneNumber
-    })
+    }, { validators: this.passwordChangeValidator });
 
     //this.userProfileForm.registerControl("username", this.username);
 
   }
 
-  validateFields() {
-
-  }
-
   submitForm() {
-    // this.userProfileForm.status;
-    console.log("username errro is: " + this.username.errors);
-
-    let emailErrorMessages = {};
-    // JSON emailErrors;
-   
-    if (this.email.errors != null && this.email.errors.required) {
-      this.userProfileForm.setErrors(this.email.errors);
-      let emailRequired = this.email.errors.requried;
-      console.log(emailRequired);
-    }
-
-    console.log(JSON.stringify(this.userProfileForm.errors))
-
-    console.log(this.userProfileForm.getError('email.errors'))
-    // if (this.email.errors){
-    //   this.email.errors.forEach(element => {
-    //     console.log(element); 
-    //   })
-    // }
-    
-
-    console.log(this.username.value)
-    console.log(this.username.status)
-
-    console.log(this.email.value)
-    console.log(this.email.status)
+    this.userProfileForm.markAllAsTouched();
 
     if (this.userProfileForm.valid) {
-      
-      //if form is valid, create new instance of userProfile
-      this.userProfile = new UserProfile(this.userProfileForm.value.username, this.userProfileForm.value.password,
-                                        this.userProfileForm.value.newPassword, this.userProfileForm.value.confirmNewPassword, 
-                                        this.userProfileForm.value.email, this.userProfileForm.value.address1, 
-                                        this.userProfileForm.value.address2, this.userProfileForm.value.address3, 
-                                        this.userProfileForm.value.address4, this.userProfileForm.value.address5, 
-                                        this.userProfileForm.value.phoneNUmber);
+      const formValue = this.userProfileForm.getRawValue();
+      this.userProfile = new UserProfile(
+        formValue.username,
+        formValue.password,
+        formValue.newPassword,
+        formValue.confirmNewPassword,
+        formValue.email,
+        formValue.address1,
+        formValue.address2,
+        formValue.address3,
+        formValue.address4,
+        formValue.address5,
+        formValue.phoneNumber
+      );
 
-      // console.log(this.loginForm.getRawValue());
-      console.log(this.userProfile);
-
-      //login
       this.save(this.userProfile);
-    
-    } else {
-      // If Login Form does not have valid input, then the specific validation message error(s) should
-      // be shown.  Consider adding a validator for matching common phone number input patterns.
-      console.log('Error saving your updated user profile, please try again.');
-      console.log("User Profile Object: " + this.userProfile);
-      console.log("User Profile Form Errors: " + this.userProfileForm.errors); 
-
-      return this.userProfileForm;
     }
   }
 

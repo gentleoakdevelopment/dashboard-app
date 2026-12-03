@@ -70,17 +70,17 @@ export class UserProfile {
     public set address5(value: string) {
         this._address2 = value;
     }
-    private _phoneNumber: number;
-    public get phoneNumber(): number {
+    private _phoneNumber: string;
+    public get phoneNumber(): string {
         return this._phoneNumber;
     }
-    public set phoneNumber(value: number) {
+    public set phoneNumber(value: string) {
         this._phoneNumber = value;
     }
 
     constructor(username: string, password: string, newPassword: string, confirmNewPassword: string, email: string,
                 address1: string, address2: string, address3: string, address4: string, address5: string,
-                phoneNumber: number) {
+                phoneNumber: string) {
         this._username = username;
         this._password = password;
         this._newPassword = newPassword;

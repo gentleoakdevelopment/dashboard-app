@@ -1,63 +1,68 @@
 <div id="user-profile">
-  <form *ngIf="this.appHelpers.isAuthenticated()" [formGroup]="userProfileForm" (ngSubmit)="submitForm()">
-      <label>Username:&nbsp;</label>
-      <input type="text" name="username" [formControlName]="'username'" autocomplete="username" maxlength="30" />
-      <div *ngIf="username.invalid && (username.dirty || username.touched)" class="alert alert-danger">
-        <div *ngIf="username.errors.required">
-          <span>City is required.</span>
-        </div>
+  <form *ngIf="appHelpers.isAuthenticated()" [formGroup]="userProfileForm" (ngSubmit)="submitForm()">
+    <label for="username">Username:</label>
+    <input id="username" type="text" name="username" formControlName="username" autocomplete="username" maxlength="30" />
+    <div *ngIf="username.invalid && (username.dirty || username.touched)" class="alert alert-danger">
+      <div *ngIf="username.hasError('required')">Username is required.</div>
+      <div *ngIf="username.hasError('minlength')">Username must be at least 10 characters long.</div>
+    </div>
+
+    <a href="/user#changePassword" (click)="togglePSV()">Change Password</a>
+    <section id="changePassword" class="hidden">
+      <label for="password">Current Password:</label>
+      <input id="password" type="password" name="password" formControlName="password" autocomplete="current-password" maxlength="30" />
+      <div *ngIf="password.invalid && (password.dirty || password.touched)" class="alert alert-danger">
+        <div *ngIf="password.hasError('minlength')">Password must be at least 10 characters long.</div>
       </div>
-      <!-- <label>Change&nbsp;Password</label> -->
-      <a href="/user#changePassword" (click)="togglePSV()">Change Password</a>
-      <!-- <label><input type="checkbox" ng-model="change-password"> warning (apply "orange" class) /></label> -->
-      <section id="changePassword" class="hidden">
-        <label>Current Password:&nbsp;</label>
-        <input type="password" name="password" [formControlName]="'password'" autocomplete="current-password" maxlength="30" />
-        <label>New Password:&nbsp;</label>
-        <input type="password" name="newPassword" [formControlName]="'newPassword'" autocomplete="new-password" maxlength="30" />
-        <label>Confirm New Password:&nbsp;</label>
-        <input type="password" name="confirmNewPassword" [formControlName]="'confirmNewPassword'" autocomplete="new-password" maxlength="30" />
-      </section>
-      <label>Email:&nbsp;</label>
-      <input type="email" name="email" [formControlName]="'email'" autocomplete="email" maxlength="30" />
-      <div *ngIf="email.invalid && (email.dirty || email.touched)" class="alert alert-danger">
-        <div *ngIf="email.errors.required">
-          <span>{{this.userProfileForm.getError('email')}}</span>
-        </div>
+
+      <label for="newPassword">New Password:</label>
+      <input id="newPassword" type="password" name="newPassword" formControlName="newPassword" autocomplete="new-password" maxlength="30" />
+      <div *ngIf="newPassword.invalid && (newPassword.dirty || newPassword.touched)" class="alert alert-danger">
+        <div *ngIf="newPassword.hasError('minlength')">New password must be at least 10 characters long.</div>
       </div>
-      <a href="/user#enterAddress" (click)="toggleASV()">Enter Address (Optional)</a>
-      <!-- <label><input type="checkbox" ng-model="enter-address"> warning (apply "orange" class) /></label> -->
-      <section id="enterAddress" class="hidden">
-      <label>Address:&nbsp;(Optional)</label>
-        <input type="text" name="address1" [formControlName]="'address1'" autocomplete="address-line1" maxlength="30" />
-        <label>Apt #, Suite#, Unit#:&nbsp; (Optional)</label>
-        <input type="text" name="address2" [formControlName]="'address2'" autocomplete="address-line2" maxlength="30" />
-        <label>City:&nbsp;(Optional)</label>
-        <input type="text" name="address3" [formControlName]="'address3'" autocomplete="address-line3" maxlength="30"/>
-        <div *ngIf="address3.invalid && (address3.dirty || address3.touched)" class="alert alert-danger">
-          <div *ngIf="address3.errors.required">
-            <span>City is required.</span>
-          </div>
-        </div>
-        <label>State:&nbsp;(Optional)</label>
-        <input type="text" name="address4" [formControlName]="'address4'" autocomplete="address-line4" maxlength="30" />
-        <label>Country:&nbsp;(Optional)</label>
-        <input type="text" name="address5" [formControlName]="'address5'" autocomplete="address-line5" maxlength="30" />
-      </section>
-      <label>Phone Number:&nbsp;(Optional)</label>
-      <input type="tel" name="phoneNumber" [formControlName]="'phoneNumber'" autocomplete="tel" maxlength="30" />
-      <div *ngIf="phoneNumber.invalid && (phoneNumber.dirty || phoneNumber.touched)" class="alert alert-danger">
-        <div *ngIf="phoneNumber.errors.invalid">
-          <span>City is required.</span>
-        </div>
-      </div>
-      <div class="buttons">
-        <button type="reset">Cancel Changes</button>&nbsp;<button type="submit">Save Changes</button>
+
+      <label for="confirmNewPassword">Confirm New Password:</label>
+      <input id="confirmNewPassword" type="password" name="confirmNewPassword" formControlName="confirmNewPassword" autocomplete="new-password" maxlength="30" />
+      <div *ngIf="confirmNewPassword.invalid && (confirmNewPassword.dirty || confirmNewPassword.touched)" class="alert alert-danger">
+        <div *ngIf="confirmNewPassword.hasError('minlength')">Confirm password must be at least 10 characters long.</div>
       </div>
       <div *ngIf="userProfileForm.invalid && (userProfileForm.dirty || userProfileForm.touched)" class="alert alert-danger">
-        <div *ngIf="userProfileForm.errors as formErrors">
-          <span>{{formErrors | json}}</span>
+        <div *ngIf="userProfileForm.hasError('passwordChangeIncomplete')">
+          Enter your current password, new password, and confirmation to change your password.
         </div>
+        <div *ngIf="userProfileForm.hasError('passwordMismatch')">New password and confirmation must match.</div>
       </div>
+    </section>
+
+    <label for="email">Email:</label>
+    <input id="email" type="email" name="email" formControlName="email" autocomplete="email" maxlength="30" />
+    <div *ngIf="email.invalid && (email.dirty || email.touched)" class="alert alert-danger">
+      <div *ngIf="email.hasError('required')">Email is required.</div>
+      <div *ngIf="email.hasError('email')">Enter a valid email address.</div>
+    </div>
+
+    <a href="/user#enterAddress" (click)="toggleASV()">Enter Address (Optional)</a>
+    <section id="enterAddress" class="hidden">
+      <label for="address1">Address (optional):</label>
+      <input id="address1" type="text" name="address1" formControlName="address1" autocomplete="address-line1" maxlength="30" />
+      <label for="address2">Apt #, Suite #, Unit # (optional):</label>
+      <input id="address2" type="text" name="address2" formControlName="address2" autocomplete="address-line2" maxlength="30" />
+      <label for="address3">City (optional):</label>
+      <input id="address3" type="text" name="address3" formControlName="address3" autocomplete="address-line3" maxlength="30" />
+      <label for="address4">State (optional):</label>
+      <input id="address4" type="text" name="address4" formControlName="address4" autocomplete="address-level1" maxlength="30" />
+      <label for="address5">Country (optional):</label>
+      <input id="address5" type="text" name="address5" formControlName="address5" autocomplete="country-name" maxlength="30" />
+    </section>
+
+    <label for="phoneNumber">Phone Number (optional):</label>
+    <input id="phoneNumber" type="tel" name="phoneNumber" formControlName="phoneNumber" autocomplete="tel" maxlength="30" />
+    <div *ngIf="phoneNumber.invalid && (phoneNumber.dirty || phoneNumber.touched)" class="alert alert-danger">
+      <div *ngIf="phoneNumber.hasError('pattern')">Phone number must contain digits only.</div>
+    </div>
+
+    <div class="buttons">
+      <button type="reset">Cancel Changes</button>&nbsp;<button type="submit">Save Changes</button>
+    </div>
   </form>
 </div>
