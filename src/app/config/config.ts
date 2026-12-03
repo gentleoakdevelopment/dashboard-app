@@ -18,7 +18,7 @@ export class AppConfig {
 
     }
 
-    get(key: any) {
+    get(key: string): string {
 
         return this._config[key];
 

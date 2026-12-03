@@ -17,18 +17,6 @@
                 </span> -->
             </div>
         
-            <table class='table' *ngIf="showData">
-                <thead>
-                    <tr *ngFor="let item of weatherResult"> <!--Add "let i = index" or include maps index to perserve mapped object order -->
-                        <th>{{item.key}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let item of weatherResult"> <!--Add "let i = index" or include maps index to perserve mapped object order -->
-                        <td>{{ item.value }}</td>
-                    </tr>
-                </tbody>
-            </table>
         </div>
     </div>
 </div>

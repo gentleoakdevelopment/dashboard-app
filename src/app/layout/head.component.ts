@@ -5,6 +5,7 @@ import { LoginComponent } from "../components/login/login.component";
 import { LogoutComponent } from "../components/login/logout.component";
 
 @Component({
+  standalone: false,
 
   selector: 'app-head',
 

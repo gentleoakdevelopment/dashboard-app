@@ -55,8 +55,8 @@
         <button type="reset">Cancel Changes</button>&nbsp;<button type="submit">Save Changes</button>
       </div>
       <div *ngIf="userProfileForm.invalid && (userProfileForm.dirty || userProfileForm.touched)" class="alert alert-danger">
-        <div *ngIf="userProfileForm.errors != 'null'">
-          <span>{{userProfileForm.errors}}</span>
+        <div *ngIf="userProfileForm.errors as formErrors">
+          <span>{{formErrors | json}}</span>
         </div>
       </div>
   </form>

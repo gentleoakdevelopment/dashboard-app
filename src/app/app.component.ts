@@ -1,24 +1,16 @@
-import { Component, AfterViewInit, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs/internal/Subscription';
+import { Component, OnInit } from '@angular/core';
 import { Helpers } from './helpers/helpers';
 
-import { HeadComponent } from './layout/head.component';
-import { LeftPanelComponent } from './layout/left-panel.component';
-import { HttpResponse } from '@angular/common/http';
-
-import { UserComponent } from './components/users/user.component';
-
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.styl'],
+  styleUrls: ['./app.component.css'],
   providers: [ Helpers ]
 })
 export class AppComponent implements  OnInit { //Was AfterViewInit
 
   appHelpers: Helpers;
-
-  subscription: Subscription;
 
   menuOpen = false;
 
@@ -57,11 +49,5 @@ export class AppComponent implements  OnInit { //Was AfterViewInit
   }
 
   title = 'Daily Dashboard and Digital Assets';
-
-  ngOnDestroy() {
-
-    this.subscription.unsubscribe();
-
-  }
 
 }

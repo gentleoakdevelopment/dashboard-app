@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { Helpers } from '../../helpers/helpers';
 
 @Component({
+  standalone: false,
 
   selector: 'app-logout',
 

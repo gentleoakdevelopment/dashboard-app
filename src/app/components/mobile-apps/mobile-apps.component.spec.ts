@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MobileAppsComponent } from './mobile-apps.component';
 
@@ -6,7 +6,7 @@ describe('MobileAppsComponent', () => {
   let component: MobileAppsComponent;
   let fixture: ComponentFixture<MobileAppsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ MobileAppsComponent ]
     })

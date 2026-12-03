@@ -20,13 +20,14 @@ import { Helpers } from '../helpers/helpers';
 
 export class TokenService extends BaseService {
 
-    private pathAPI = this.config.get['PathAPI'];
+    private pathAPI: string;
 
     public errorMessage: string = "";
 
     constructor(private http: HttpClient, private config: AppConfig, helper: Helpers) { 
     
         super(helper);
+        this.pathAPI = this.config.get('PathAPI');
 
     }
 

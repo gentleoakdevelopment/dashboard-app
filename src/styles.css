@@ -1,0 +1,818 @@
+/* You can add global styles to this file, and also import other style files */
+/* @import "~@angular/material/prebuilt-themes/deeppurple-amber.css"; */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+/***** CSS Re-Usable Variables css values *****/
+/********** Non-standard Fonts that need to be downloaded to use ************/
+/* Ubuntu, Open Sans, Acumin Pro, Bebas Kai, Bebas Neue Regular, Poppins, Fira Mono Regular */
+/***** End CSS Variable values declaration *****/
+/***** Universal Styles to be extended *****/
+.body-content,
+#registration .registration-screen,
+#confirmation .registration-confirmation,
+#home .welcome-screen,
+#dashboard .update-screen,
+#user-profile,
+#collections .collections-screen,
+#weather .weather-forecast,
+#tasks .todo-list,
+#desktop .desktop-software-collections {
+  width: 755px;
+  height: 475px;
+  border: 6px solid #707070;
+  border-radius: 6px;
+  margin: auto;
+}
+.custom-height-body-content,
+#responsive .responsive-websites,
+#api-endpoints .api-endpoint-collections,
+#mobile .mobile-apps {
+  width: 755px;
+  height: auto;
+  min-height: 475px;
+  border: 6px solid #707070;
+  border-radius: 6px;
+  margin: auto;
+}
+.center-the-grid,
+#collections .collections-screen .portfolio,
+#responsive .responsive-websites .responsive-portfolio {
+  margin: auto;
+  display: grid;
+  text-align: center;
+  align-items: center;
+}
+.remove-indent,
+#collections .portfolio ul,
+#responsive .responsive-websites ul {
+  margin-block-start: 0px;
+  margin-block-end: 0px;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  padding-inline-start: 0px;
+}
+.no-bullet-style-list,
+#collections .portfolio ul li,
+#responsive .responsive-websites ul li {
+  list-style-type: none;
+  padding: 20px 0;
+}
+.collection-button,
+#collections .portfolio button,
+#responsive .responsive-websites button {
+  font-size: 20px;
+}
+/***** End Universal Style *****/
+.mat-button,
+.mat-icon-button,
+.mat-stroked-button,
+.mat-flat-button {
+  box-sizing: border-box;
+  position: relative;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-block;
+  white-space: nowrap;
+  text-decoration: none;
+  vertical-align: baseline;
+  text-align: center;
+  margin: 0;
+  min-width: 64px;
+  line-height: 36px;
+  padding: 0 16px;
+  border-radius: 4px;
+  overflow: visible;
+}
+.mat-button-wrapper {
+  font-variant-caps: all-small-caps;
+}
+.mat-button,
+.mat-icon-button,
+.mat-stroked-button {
+  color: inherit;
+  background: transparent;
+}
+.mat-drawer-container {
+  position: absolute !important;
+  z-index: 2;
+  overflow: visible !important;
+}
+body,
+.mat-button,
+.mat-raised-button,
+.mat-icon-button,
+.mat-stroked-button,
+.mat-flat-button,
+.mat-fab,
+.mat-mini-fab,
+.mat-drawer-container {
+  font-family: Fira Sans, Futura, Arial;
+  font-size: 17px;
+  font-weight: 500;
+}
+h1 {
+  font-size: 26px;
+  text-align: center;
+  margin: 0px auto;
+}
+.mat-drawer-inner-container {
+  width: 280px !important;
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background-color: #333;
+  padding: 16px;
+  border-radius: 4px;
+}
+a {
+  display: inline-block;
+  text-decoration: none; /* new variant: wavy; */
+  padding-bottom: 5px;
+  font-variant-caps: all-small-caps;
+  color: #fff;
+}
+a:visited {
+/*color: #551A8B;*/
+  color: #fff;
+}
+a.active-link {
+  color: #1db954;
+}
+/* Login */
+#login {
+  width: 250px;
+  margin: auto;
+  margin-top: 150px;
+  text-align: right;
+}
+#login .login-header {
+  padding: 60px;
+}
+#login .reg {
+  display: block;
+  text-align: center;
+}
+#login button[type='submit'] {
+  position: relative;
+  right: 0px;
+}
+/* Registration Page - Account Registration Screen */
+/* Registration Confirmation Page - Account Registration Confirmation */
+/* Home Page - Daily Progress Home */
+/* Dashboard Page - Daily Updates Home */
+/* User Profile Page */
+#user-profile {
+  width: 320px;
+  height: auto;
+  padding: 10px;
+  text-align: center;
+}
+/* Show/Hide Optional sections to change or enter on the User Profile Edit Page */
+#user-profile a,
+#user-profile a:visited {
+  color: #551a8b;
+}
+.hidden {
+  visibility: hidden;
+  height: 0px;
+}
+.visible-cp {
+  visibility: visible;
+  overflow: hidden;
+  animation: change-password-roll-down 1s linear;
+}
+@-webkit-keyframes change-password-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  100% {
+    opacity: 1;
+    height: 186px;
+  }
+}
+.visible-ea {
+  visibility: visible;
+  overflow: hidden;
+  animation: enter-address-roll-down 1s linear;
+}
+@-webkit-keyframes enter-address-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  100% {
+    opacity: 1;
+    height: 310px;
+  }
+}
+.invisible-cp {
+  visibility: visible;
+  overflow: hidden;
+  height: 0px;
+  animation: cp-roll-up 1s linear;
+}
+@-webkit-keyframes cp-roll-up {
+  0% {
+    opacity: 1;
+    height: 186px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+  }
+}
+.invisible-ea {
+  visibility: visible;
+  overflow: hidden;
+  height: 0px;
+  animation: ea-roll-up 1s linear;
+}
+@-webkit-keyframes ea-roll-up {
+  0% {
+    opacity: 1;
+    height: 310px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+  }
+}
+/* END Show/Hide Optional sections to change or enter on the User Profile Edit Page */
+#user-profile label {
+  text-align: left;
+  display: block;
+  width: 280px;
+  margin: auto;
+}
+#user-profile input {
+  width: 273px;
+  height: 22px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+#user-profile .buttons {
+  width: 280px;
+  text-align: unset;
+  margin-right: 0;
+  padding: 0;
+  margin-left: 0;
+  display: inline-block;
+}
+#user-profile button {
+  width: 120px;
+  height: 30px;
+  margin-top: 10px;
+}
+#user-profile button[type='reset'] {
+  display: inline-block;
+  float: left;
+}
+#user-profile button[type='submit'] {
+  display: inline-block;
+  float: right;
+}
+/* Digital Collections Page - Finished Digital Software Projects */
+#collections .collections-screen .portfolio {
+  width: 285px;
+  height: 80%;
+}
+#collections .portfolio a {
+  color: #000;
+}
+/* Weather Forecast */
+/* Tasks Checklist */
+/***** Project Collections *****/
+/* Responsive Websites Collection - Responsive Website Projects */
+#responsive .responsive-websites .responsive-portfolio {
+  width: 280px;
+  height: 90%;
+}
+#responsive .responsive-websites ul li {
+  padding: 10px;
+}
+#responsive .responsive-websites a {
+  color: #000;
+}
+/* API Endpoint Collections - API Collections/Servers and Documentation */
+/* Mobile Apps- Collection of Mobile Apps */
+/* Desktop Software Projects - Collection of Desktop Software Projects */
+/***** End Project Collections *****/
+/* Logged Out */
+#logout {
+  width: max-content;
+  margin: 30px auto;
+}
+@-moz-keyframes change-password-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  100% {
+    opacity: 1;
+    height: 186px;
+  }
+}
+@-webkit-keyframes change-password-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  100% {
+    opacity: 1;
+    height: 186px;
+  }
+}
+@-o-keyframes change-password-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  100% {
+    opacity: 1;
+    height: 186px;
+  }
+}
+@keyframes change-password-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  100% {
+    opacity: 1;
+    height: 186px;
+  }
+}
+@-moz-keyframes enter-address-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  100% {
+    opacity: 1;
+    height: 310px;
+  }
+}
+@-webkit-keyframes enter-address-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  100% {
+    opacity: 1;
+    height: 310px;
+  }
+}
+@-o-keyframes enter-address-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  100% {
+    opacity: 1;
+    height: 310px;
+  }
+}
+@keyframes enter-address-roll-down {
+  0% {
+    opacity: 0;
+    height: 0px;
+    display: inline-block !important;
+  }
+  20% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  40% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  60% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  80% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  100% {
+    opacity: 1;
+    height: 310px;
+  }
+}
+@-moz-keyframes cp-roll-up {
+  0% {
+    opacity: 1;
+    height: 186px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}
+@-webkit-keyframes cp-roll-up {
+  0% {
+    opacity: 1;
+    height: 186px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}
+@-o-keyframes cp-roll-up {
+  0% {
+    opacity: 1;
+    height: 186px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}
+@keyframes cp-roll-up {
+  0% {
+    opacity: 1;
+    height: 186px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 148.8px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 111.6px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 74.4px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 37.2px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}
+@-moz-keyframes ea-roll-up {
+  0% {
+    opacity: 1;
+    height: 310px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}
+@-webkit-keyframes ea-roll-up {
+  0% {
+    opacity: 1;
+    height: 310px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}
+@-o-keyframes ea-roll-up {
+  0% {
+    opacity: 1;
+    height: 310px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}
+@keyframes ea-roll-up {
+  0% {
+    opacity: 1;
+    height: 310px;
+  }
+  20% {
+    opacity: 0.8;
+    height: 248px;
+  }
+  40% {
+    opacity: 0.6;
+    height: 186px;
+  }
+  60% {
+    opacity: 0.4;
+    height: 124px;
+  }
+  80% {
+    opacity: 0.2;
+    height: 62px;
+  }
+  100% {
+    opacity: 0;
+    height: 0px;
+    display: none !important;
+    visibility: hidden;
+  }
+}

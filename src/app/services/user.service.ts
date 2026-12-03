@@ -18,9 +18,12 @@ import { Helpers } from '../helpers/helpers';
 
 export class UserService extends BaseService {
 
-  private pathAPI = this.config.get['PathAPI'];
+  private pathAPI: string;
 
-  constructor(private http: HttpClient, private config: AppConfig, helper: Helpers) { super(helper); }
+  constructor(private http: HttpClient, private config: AppConfig, helper: Helpers) {
+    super(helper);
+    this.pathAPI = this.config.get('PathAPI');
+  }
 
   /** GET heroes from the server */
 

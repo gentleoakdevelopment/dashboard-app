@@ -5,12 +5,13 @@ import { Router } from '@angular/router';
 import { Helpers } from '../../helpers/helpers';
 
 import { UserService } from '../../services/user.service';
-import { UserProfile } from 'src/app/models/userProfile';
-import { TokenService } from 'src/app/services/token.service';
-import { AuthToken } from 'src/app/models/authToken';
+import { UserProfile } from '../../models/userProfile';
+import { TokenService } from '../../services/token.service';
+import { AuthToken } from '../../models/authToken';
 import { EmailValidator, FormControl, FormGroup, Validators } from '@angular/forms';
  
 @Component({
+  standalone: false,
 
   selector: 'app-user',
 

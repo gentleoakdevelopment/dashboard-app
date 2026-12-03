@@ -9,6 +9,7 @@ import { Helpers } from '../../helpers/helpers';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 
 @Component({
+  standalone: false,
 
   selector: 'app-login',
 

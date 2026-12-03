@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ApiEndpointsAndDocsComponent } from './api-endpoints-and-docs.component';
 
@@ -6,7 +6,7 @@ describe('ApiEndpointsAndDocsComponent', () => {
   let component: ApiEndpointsAndDocsComponent;
   let fixture: ComponentFixture<ApiEndpointsAndDocsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ApiEndpointsAndDocsComponent ]
     })

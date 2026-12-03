@@ -2,11 +2,7 @@ import { Injectable } from '@angular/core';
 
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 
-import { Observable } from 'rxjs';
-
-//import { of } from 'rxjs/observable';
-
-import { catchError, map, tap } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 import { Helpers } from '../helpers/helpers';
 
@@ -54,7 +50,7 @@ export class BaseService {
 
       console.error(errMsg);
 
-      return Observable.throw(errMsg);
+      return throwError(() => errMsg);
 
       
 

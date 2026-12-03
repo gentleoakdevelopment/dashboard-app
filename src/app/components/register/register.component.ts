@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
+  standalone: false,
   selector: 'app-register',
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.styl']
+  styleUrls: ['./register.component.css']
 })
 export class RegisterComponent implements OnInit {
 

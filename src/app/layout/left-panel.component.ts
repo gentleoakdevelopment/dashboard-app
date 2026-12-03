@@ -4,6 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterModule, Routes, UrlSegment } from '@angular/router';
 
 @Component({
+  standalone: false,
 
   selector: 'app-left-panel',
 

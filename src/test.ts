@@ -1,26 +1,26 @@
-// This file is required by karma.conf.js and loads recursively all the .spec and framework files
-
-
-//import 'zone.js/dist/zone-testing';
+import 'zone.js/testing';
 import { getTestBed } from '@angular/core/testing';
 import {
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting
 } from '@angular/platform-browser-dynamic/testing';
 
-declare const require: {
-  context(path: string, deep?: boolean, filter?: RegExp): {
-    keys(): string[];
-    <T>(id: string): T;
-  };
-};
-
-// First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting()
 );
-// Then we find all the tests.
-const context = require.context('./', true, /\.spec\.ts$/);
-// And load the modules.
-context.keys().map(context);
+
+import './app/app.component.spec';
+import './app/models/userProfile.spec';
+import './app/components/api-endpoints-and-docs/api-endpoints-and-docs.component.spec';
+import './app/components/collections/collections.component.spec';
+import './app/components/desktop-software/desktop-software.component.spec';
+import './app/components/home/home.component.spec';
+import './app/components/mobile-apps/mobile-apps.component.spec';
+import './app/components/register/register.component.spec';
+import './app/components/registration-confirmation/registration-confirmation.component.spec';
+import './app/components/responsive-websites/responsive-websites.component.spec';
+import './app/components/tablet-apps/tablet-apps.component.spec';
+import './app/components/tasks/tasks.component.spec';
+import './app/components/watch-apps/watch-apps.component.spec';
+import './app/components/weather/weather.component.spec';
