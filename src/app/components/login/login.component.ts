@@ -58,7 +58,7 @@ export class LoginComponent implements OnInit {
     this.loginForm.updateValueAndValidity();
     console.log(this.loginForm.valid);
 
-    if (this.loginForm.status) {
+    if (this.loginForm.valid) {
       
       //on valid form submit, create new authToken
       this.sessionToken = new AuthToken(this.loginForm.value.Username, this.loginForm.value.Password);
